@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Razan Alanazi, Data Analyst and Data Scientist: Power BI, VBA, Python and healthcare data case studies.">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Razan Alanazi Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a calm case-study notebook. Single reading column, case studies as problem / approach / result sheets. */
+:root{
+  --bg:#F5F9F7; --surface:#FFFFFF; --ink:#1F2A27; --muted:#4B5754; --line:#D3E2DC;
+  --accent:#3E7B6A; --accent-ink:#2F6455; --accent-soft:#E2EFE9; --code-bg:#EEF5F2;
+  --display:"DM Serif Display", Georgia, "Times New Roman", serif;
+  --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#18221F; --ink:#E4EEEA; --muted:#A7B7B1; --line:#2B3B36;
+  --accent:#7CC2AC; --accent-ink:#9AD3C0; --accent-soft:#1F322C; --code-bg:#15201C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#18221F; --ink:#E4EEEA; --muted:#A7B7B1; --line:#2B3B36;
+  --accent:#7CC2AC; --accent-ink:#9AD3C0; --accent-soft:#1F322C; --code-bg:#15201C; color-scheme:dark}
+
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px; margin:0 auto}
+a{color:var(--accent-ink); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+h1,h2,h3{font-family:var(--display); font-weight:400; text-wrap:balance; margin:0; line-height:1.15}
+p{margin:0}
+.eyebrow{font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}
+
+/* nav */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
+nav{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line)}
+nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; color:var(--ink)}
+.mono{width:34px; height:34px; border-radius:8px; border:1.5px solid var(--accent); display:grid; place-items:center;
+  font-family:var(--display); font-size:17px; color:var(--accent-ink); letter-spacing:1px}
+nav ul{list-style:none; display:flex; gap:18px; margin:0; padding:0; flex-wrap:wrap; font-size:.92rem}
+nav ul a{color:var(--muted); text-decoration:none}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-block:64px 48px; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:48px; align-items:center}
+.hero h1{font-size:clamp(2.6rem, 6vw, 4.2rem); margin-top:14px}
+.hero .lede{margin-top:20px; font-size:1.12rem; color:var(--muted); max-width:58ch}
+.actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:999px; font-weight:500; font-size:.95rem;
+  text-decoration:none; border:1.5px solid var(--accent); cursor:pointer; font-family:var(--body)}
+.btn.primary{background:var(--accent); color:var(--surface)}
+.btn.ghost{background:transparent; color:var(--accent-ink)}
+.monogram{aspect-ratio:1; max-width:100%; width:280px; justify-self:end; background:var(--surface); border:1px solid var(--line);
+  border-radius:24px; display:grid; place-items:center; align-content:center; gap:14px}
+.monogram .letters{font-family:var(--display); font-size:118px; line-height:1; letter-spacing:6px; color:var(--accent-ink)}
+.monogram .letters span{color:var(--accent)}
+.monogram .rule{width:90px; height:3px; border-radius:2px; background:var(--accent)}
+
+/* facts */
+.facts{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.fact{background:var(--surface); padding:20px}
+.fact b{display:block; font-family:var(--display); font-weight:400; font-size:2rem; color:var(--accent-ink); font-variant-numeric:tabular-nums}
+.fact span{font-size:.9rem; color:var(--muted)}
+
+section{padding-block:72px 0}
+.sec-head{display:grid; gap:10px; margin-bottom:28px; max-width:65ch}
+.sec-head h2{font-size:clamp(1.9rem, 4vw, 2.6rem)}
+.sec-head p{color:var(--muted)}
+.note{font-size:.9rem; color:var(--muted); background:var(--accent-soft); border-radius:10px; padding:12px 16px; margin-bottom:24px; max-width:75ch}
+
+/* case studies */
+.cases{display:grid; gap:20px}
+.case{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:28px; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px}
+.case-main{display:grid; gap:14px; align-content:start; min-width:0}
+.case h3{font-size:1.65rem}
+.case .tag{font-size:.8rem; color:var(--muted)}
+.par{display:grid; gap:12px}
+.par div{display:grid; grid-template-columns:92px minmax(0,1fr); gap:12px}
+.par dt, .par .k{font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); padding-top:4px}
+.par .v{color:var(--ink); font-size:.98rem}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-size:.8rem; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink)}
+.case-side{min-width:0; display:grid; align-content:start; gap:12px}
+.side-label{font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+pre{margin:0; background:var(--code-bg); border:1px solid var(--line); border-radius:12px; padding:16px; overflow-x:auto;
+  font-family:var(--mono); font-size:.8rem; line-height:1.55; color:var(--ink)}
+.kw{color:var(--accent-ink); font-weight:500}
+.formula{background:var(--code-bg); border:1px solid var(--line); border-radius:12px; padding:16px; font-family:var(--mono); font-size:.84rem; display:grid; gap:10px}
+.formula div{overflow-wrap:anywhere}
+.pages{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
+.pages span{border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:.85rem; background:var(--bg)}
+.steps{display:grid; gap:8px; margin:0; padding:0; list-style:none; counter-reset:s}
+.steps li{counter-increment:s; display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; font-size:.92rem}
+.steps li::before{content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--accent-soft); color:var(--accent-ink);
+  display:grid; place-items:center; font-size:.78rem; font-weight:700}
+.dup{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; text-align:center}
+.dup div{border:1px solid var(--line); border-radius:10px; padding:12px 6px; background:var(--bg)}
+.dup b{display:block; font-family:var(--display); font-weight:400; font-size:1.6rem; color:var(--accent-ink)}
+.dup span{font-size:.8rem; color:var(--muted)}
+
+/* skills */
+.skills{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px}
+.skill{border-top:2px solid var(--accent); padding-top:14px; display:grid; gap:10px; align-content:start}
+.skill h3{font-family:var(--body); font-weight:700; font-size:1rem}
+.skill ul{margin:0; padding-left:18px; color:var(--muted); font-size:.95rem; display:grid; gap:4px}
+
+/* timeline */
+.timeline{display:grid; gap:0; border-left:2px solid var(--line); margin-left:6px}
+.t-item{position:relative; padding:0 0 28px 26px; display:grid; gap:4px}
+.t-item::before{content:""; position:absolute; left:-8px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--accent)}
+.t-item .when{font-size:.85rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.t-item h3{font-size:1.3rem}
+.t-item p{color:var(--muted); font-size:.95rem}
+.two{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:48px}
+.certs{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+.certs li{display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding-bottom:10px; font-size:.95rem}
+.certs li span:last-child{color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* contact */
+.contact{margin-block:72px 56px; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:36px;
+  display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px; align-items:center}
+.contact h2{font-size:clamp(1.8rem,4vw,2.4rem)}
+.contact p{color:var(--muted); margin-top:10px}
+.c-rows{display:grid; gap:12px}
+.c-row{display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--line); border-radius:12px; padding:12px 14px; flex-wrap:wrap}
+.c-row .lbl{font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.c-row .val{font-weight:500; overflow-wrap:anywhere; user-select:all}
+.copy{font:inherit; font-size:.85rem; padding:6px 12px; border-radius:999px; border:1px solid var(--accent); background:transparent; color:var(--accent-ink); cursor:pointer}
+footer{padding-block:0 40px; color:var(--muted); font-size:.85rem; text-align:center}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr; padding-block:40px 32px; gap:28px}
+  .monogram{justify-self:start; width:200px}
+  .monogram .letters{font-size:84px}
+  .facts{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .case{grid-template-columns:1fr; padding:22px}
+  .skills{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr; gap:36px}
+  .contact{grid-template-columns:1fr; padding:24px}
+  nav ul{gap:12px; font-size:.86rem}
+}
+@media (max-width:420px){ .par div{grid-template-columns:1fr; gap:2px} }
+@media (prefers-reduced-motion: no-preference){ .btn, .copy{transition:background .15s, color .15s} .btn.ghost:hover, .copy:hover{background:var(--accent-soft)} }
+</style>
+</head>
+<body>
+
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono">RA</span>Razan Alanazi</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Data Analyst · Data Scientist</p>
+      <h1>Turning data into decisions.</h1>
+      <p class="lede">I’m a Data Analyst in Revenue Management at Qassim Health Cluster. I build Power BI KPI dashboards, automate recurring reports with Excel VBA and Power Query, and check insurance, claims and approval data so the numbers management sees are numbers they can trust.</p>
+      <div class="actions">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/razan-alanazi-data-scientist" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="monogram" aria-hidden="true">
+      <div class="letters">R<span>A</span></div>
+      <div class="rule"></div>
+    </div>
+  </header>
+
+  <div class="facts" role="list">
+    <div class="fact" role="listitem"><b>155</b><span>primary health centers in one MDS file</span></div>
+    <div class="fact" role="listitem"><b>6M+</b><span>rows processed with Python</span></div>
+    <div class="fact" role="listitem"><b>40+</b><span>monthly manual exports mapped for consolidation</span></div>
+    <div class="fact" role="listitem"><b>Hours → min</b><span>monthly report prep after automation</span></div>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-h">Case studies</h2>
+      <p>Each project follows the same shape: the problem, what I built, and what changed.</p>
+    </div>
+    <p class="note">My work at Qassim Health Cluster uses confidential healthcare data, so these case studies describe the method only. No patient, claim or financial data is shown, and code samples are generic versions.</p>
+
+    <div class="cases">
+
+      <article class="case">
+        <div class="case-main">
+          <p class="tag">Power BI · Monthly</p>
+          <h3>Revenue KPI dashboard for every hospital in the cluster</h3>
+          <dl class="par">
+            <div><dt>Problem</dt><dd class="v" style="margin:0">Management tracked revenue performance across separate Excel files, one per hospital and topic.</dd></div>
+            <div><dt>Built</dt><dd class="v" style="margin:0">One Power BI report with pages for approval, capture, rejection, CDI, cash and pre-authorization, plus a CFO executive summary with current month, prior month and month-over-month change. Facility and visit-type slicers apply across every page.</dd></div>
+            <div><dt>Result</dt><dd class="v" style="margin:0">A single monthly view of revenue performance per hospital. I also found and fixed a measure that was miscalculating the outpatient approval rate.</dd></div>
+          </dl>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Data modeling</span></div>
+        </div>
+        <div class="case-side">
+          <p class="side-label">Report pages</p>
+          <div class="pages"><span>Approval</span><span>Capture</span><span>Rejection</span><span>CDI</span><span>Cash</span><span>Pre-Auth</span><span>Trends &amp; Insights</span><span>CFO Summary</span></div>
+          <p class="side-label">KPI definitions</p>
+          <div class="formula">
+            <div>Approval Rate = (Approved + Partial) / (Approved + Partial + Rejected + Pended)</div>
+            <div>Rejection Rate = Rejected / (Approved + Partial + Rejected + Pended)</div>
+            <div>MoM % = (Current − Prior) / Prior</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-main">
+          <p class="tag">Power Query (M) · Automation</p>
+          <h3>A monthly refresh that needs one setting</h3>
+          <dl class="par">
+            <div><dt>Problem</dt><dd class="v" style="margin:0">Every month, each table’s source had to be repointed by hand to that month’s files.</dd></div>
+            <div><dt>Built</dt><dd class="v" style="margin:0">A month-folder parameter and a function that finds the newest workbook for each data source by its file-name prefix, skipping temp files, test files and duplicate copies.</dd></div>
+            <div><dt>Result</dt><dd class="v" style="margin:0">A new month is now: drop the files in a folder, change one parameter, refresh.</dd></div>
+          </dl>
+          <div class="chips"><span class="chip">Power Query</span><span class="chip">Parameters</span><span class="chip">Power BI</span></div>
+        </div>
+        <div class="case-side">
+          <p class="side-label">Generic version of the function</p>
+<pre><code><span class="kw">(prefix as text) as table =&gt;</span>
+<span class="kw">let</span>
+    Files      = Folder.Files(pMonthFolder),
+    Candidates = Table.SelectRows(Files, each
+                   [Extension] = ".xlsx"
+                   and Text.StartsWith([Name], prefix)
+                   and not Text.StartsWith([Name], "~$")
+                   and not Text.Contains(Text.Lower([Name]), "test")
+                   and not Text.Contains([Name], "(1)")),
+    Newest     = Table.Max(Candidates, "Date modified"),
+    Workbook   = Excel.Workbook(Newest[Content], true)
+<span class="kw">in</span>
+    Workbook</code></pre>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-main">
+          <p class="tag">Excel VBA · Monthly and twice monthly</p>
+          <h3>Macros for the reports nobody should build by hand</h3>
+          <dl class="par">
+            <div><dt>Problem</dt><dd class="v" style="margin:0">The same cleaning, splitting and exporting steps were repeated every cycle, with room for manual errors.</dd></div>
+            <div><dt>Built</dt><dd class="v" style="margin:0">VBA macros that build the monthly approval file, clean claims data, split MDS files into their exclusion sheets, and export a KPI PDF per hospital in a fixed format.</dd></div>
+            <div><dt>Result</dt><dd class="v" style="margin:0">Monthly updates went from hours to minutes, and every report comes out in the same format.</dd></div>
+          </dl>
+          <div class="chips"><span class="chip">Excel VBA</span><span class="chip">Excel</span><span class="chip">PDF export</span></div>
+        </div>
+        <div class="case-side">
+          <p class="side-label">Claims cleaning rule</p>
+          <ol class="steps">
+            <li>Set aside Approved and Partial claims.</li>
+            <li>Sort the rest by submission date, newest first.</li>
+            <li>Remove duplicates on Patient + Provider + Claim sub-type + Net amount, keeping the latest submission.</li>
+            <li>Add the approved rows back and build the pivot.</li>
+          </ol>
+          <p class="tag">Why: a claim resubmitted after rejection must count once, with its final status.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-main">
+          <p class="tag">CDI · Data quality</p>
+          <h3>Clinical documentation and data-quality checks</h3>
+          <dl class="par">
+            <div><dt>Problem</dt><dd class="v" style="margin:0">Documentation errors and duplicate records lead to rejected or inaccurate claims, and they hide inside large visit files.</dd></div>
+            <div><dt>Built</dt><dd class="v" style="margin:0">Checks for duplicate ER registrations, visits booked under placeholder physicians, and totals that don’t match between files. Rejection reasons are classified as technical or medical so the root cause is visible.</dd></div>
+            <div><dt>Result</dt><dd class="v" style="margin:0">Exceptions are flagged per hospital and practitioner, and the CDI page in the dashboard shows them every month.</dd></div>
+          </dl>
+          <div class="chips"><span class="chip">CDI</span><span class="chip">Excel</span><span class="chip">Lookups</span><span class="chip">Pivot tables</span></div>
+        </div>
+        <div class="case-side">
+          <p class="side-label">Duplicate visit classes</p>
+          <div class="dup">
+            <div><b>2</b><span>Double</span></div>
+            <div><b>3</b><span>Triple</span></div>
+            <div><b>4+</b><span>Multiple</span></div>
+          </div>
+          <p class="tag">Times the same patient was registered for the same ER visit.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-main">
+          <p class="tag">Python · Large data</p>
+          <h3>One MDS file for 155 primary health centers</h3>
+          <dl class="par">
+            <div><dt>Problem</dt><dd class="v" style="margin:0">A month of primary-care data arrived as about 38 separate files of visits, procedures, lab results and observations, some too large for Excel.</dd></div>
+            <div><dt>Built</dt><dd class="v" style="margin:0">A Python workflow that merged and de-duplicated the files, kept only the month’s dates, and wrote clean Excel outputs with a pivot of visits per center.</dd></div>
+            <div><dt>Result</dt><dd class="v" style="margin:0">155 centers across 15 sectors in one file, with the observation set (over 6 million rows) split into parts Excel can open, and a check that every day of the month was present.</dd></div>
+          </dl>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Data cleaning</span><span class="chip">ICD-10</span><span class="chip">Excel</span></div>
+        </div>
+        <div class="case-side">
+          <p class="side-label">Problems fixed along the way</p>
+          <ol class="steps">
+            <li>Hidden characters in file names that broke matching.</li>
+            <li>Day and month swapped in files saved by hand.</li>
+            <li>Duplicate lab data across source files.</li>
+            <li>Files too large for 32-bit Excel, split into parts.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-main">
+          <p class="tag">Data strategy · Proposal</p>
+          <h3>From 40+ manual exports to one data source</h3>
+          <dl class="par">
+            <div><dt>Problem</dt><dd class="v" style="margin:0">Monthly reporting depended on more than 40 manual exports joined by hand in Excel, with no shared ID between files.</dd></div>
+            <div><dt>Built</dt><dd class="v" style="margin:0">A proposal for the IT department: a reporting database with a cluster-wide visit ID, the fields each report needs, every business rule written out, a file standard, and a phased plan with automation opportunities.</dd></div>
+            <div><dt>Result</dt><dd class="v" style="margin:0">A clear plan for every report to run on the same numbers with far less manual work.</dd></div>
+          </dl>
+          <div class="chips"><span class="chip">Data architecture</span><span class="chip">Data governance</span><span class="chip">Documentation</span></div>
+        </div>
+        <div class="case-side">
+          <p class="side-label">Target flow</p>
+          <ol class="steps">
+            <li>Raw extracts land in one place.</li>
+            <li>Clean and standardize, including one visit-type column.</li>
+            <li>Link records on a shared visit ID.</li>
+            <li>One view per report feeds the dashboards.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-main">
+          <p class="tag">Master’s research · 2024</p>
+          <h3>Sentiment analysis of patient experience</h3>
+          <dl class="par">
+            <div><dt>Problem</dt><dd class="v" style="margin:0">Patient feedback about Saudi hospitals is spread across social media and is hard to measure.</dd></div>
+            <div><dt>Built</dt><dd class="v" style="margin:0">An NLP pipeline (tokenization, stop-word removal, stemming, lemmatization) and a comparison of Logistic Regression, SVM and tree-based classifiers, tuned with cross-validation.</dd></div>
+            <div><dt>Result</dt><dd class="v" style="margin:0">Sentiment trends and healthcare concerns surfaced for decision-makers. Published and indexed on Clarivate Web of Science.</dd></div>
+          </dl>
+          <div class="chips"><span class="chip">Python</span><span class="chip">NLP</span><span class="chip">Machine learning</span><span class="chip">Statistics</span></div>
+        </div>
+        <div class="case-side">
+          <p class="side-label">Models compared</p>
+          <div class="pages"><span>Logistic Regression</span><span>SVM</span><span>Tree-based models</span><span>Cross-validation</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-head">
+      <p class="eyebrow">Toolkit</p>
+      <h2 id="skills-h">Skills</h2>
+    </div>
+    <div class="skills">
+      <div class="skill"><h3>BI and reporting</h3><ul><li>Power BI, DAX, Power Query</li><li>KPI design and dashboards</li><li>Excel, pivot tables, lookups</li></ul></div>
+      <div class="skill"><h3>Automation and data</h3><ul><li>Excel VBA macros</li><li>Python data pipelines</li><li>ETL, cleaning, validation</li></ul></div>
+      <div class="skill"><h3>Analysis and ML</h3><ul><li>Statistical modeling, regression</li><li>Classification, model evaluation</li><li>NLP and sentiment analysis</li></ul></div>
+      <div class="skill"><h3>Healthcare data</h3><ul><li>NPHIES insurance data</li><li>Approvals, claims, rejections</li><li>CDI checks, ICD-10 data</li></ul></div>
+      <div class="skill"><h3>Tools</h3><ul><li>Python, Jupyter, SPSS</li><li>Spark and Hadoop foundations</li><li>Notion for tracking work</li></ul></div>
+      <div class="skill"><h3>Ways of working</h3><ul><li>Clear documentation and handover</li><li>Problem solving, communication</li><li>Arabic and English</li></ul></div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="two">
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">Path so far</p>
+          <h2 id="exp-h">Experience and education</h2>
+        </div>
+        <div class="timeline">
+          <div class="t-item"><span class="when">Aug 2026 – Present</span><h3>Data Analyst, Revenue Management</h3><p>Qassim Health Cluster</p></div>
+          <div class="t-item"><span class="when">2024</span><h3>Master of Data Science</h3><p>Majmaah University · Department of Computer Science · GPA 4.69 / 5</p></div>
+          <div class="t-item"><span class="when">2020</span><h3>Bachelor of Science in Statistics</h3><p>Qassim University</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">Learning</p>
+          <h2>Certifications</h2>
+        </div>
+        <ul class="certs">
+          <li><span>Certificate of Research Excellence</span><span>2023–2024</span></li>
+          <li><span>IBM Data Fundamentals</span><span>2023</span></li>
+          <li><span>IBM Enterprise Data Science in Practice</span><span>2023</span></li>
+          <li><span>IBM Machine Learning for Data Science Projects</span><span>2023</span></li>
+          <li><span>Predictive Analytics Modeler: Explorer</span><span>2023</span></li>
+          <li><span>Python for Data Science, AI &amp; Development</span><span>2023</span></li>
+          <li><span>Machine Learning with Python</span><span>2023</span></li>
+          <li><span>Introduction to Big Data with Spark and Hadoop</span><span>2023</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-h">Let’s talk about data.</h2>
+      <p>Open to conversations about healthcare analytics, BI and data roles. Based in Saudi Arabia.</p>
+    </div>
+    <div class="c-rows">
+      <div class="c-row">
+        <div><div class="lbl">Email</div><div class="val" id="email">razansalenzi1@outlook.com</div></div>
+        <button class="copy" id="copy-email" type="button">Copy</button>
+      </div>
+      <div class="c-row">
+        <div><div class="lbl">LinkedIn</div><a class="val" href="https://www.linkedin.com/in/razan-alanazi-data-scientist" target="_blank" rel="noopener">razan-alanazi-data-scientist</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Razan Alanazi</div></footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('copy-email');
+  var el = document.getElementById('email');
+  btn.addEventListener('click', function(){
+    var text = el.textContent.trim();
+    function selectIt(){ var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ btn.textContent = 'Copied'; }, selectIt);
+    } else { selectIt(); }
+    setTimeout(function(){ btn.textContent = 'Copy'; }, 2000);
+  });
+})();
+</script>
+
+</body>
+</html>
